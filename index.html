@@ -1,29 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>ToDo App</title>
-        <link rel="stylesheet" href="style.css" />
-        <script src="script.js" defer></script>
-    </head>
-    <body>
-        <h1>ToDo</h1>
-        <form id="form">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="app">
+        <h1>Todo</h1>
+        <form id="form" class="todo-form">
+            <label for="input" class="sr-only">Add a new todo</label>
             <input
                 type="text"
                 id="input"
                 class="input"
-                placeholder="Enter your ToDo"
+                placeholder="What needs to be done?"
                 autocomplete="off"
             />
-            <ul class="todos" id="todos"></ul>
+            <button type="submit" class="add-btn">Add</button>
         </form>
-        <small
-            >Left click to toggle complete. <br />
-            Right click to delete the ToDo. <br />
-            Press and Hold to delete on mobile.
-        </small
-        >
-    </body>
+
+        <ul class="todos" id="todos" aria-live="polite"></ul>
+
+        <section class="controls" aria-label="Todo controls">
+            <p class="count"><span id="remaining-count">0</span> items left</p>
+            <div class="filters" id="filters">
+                <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="active">Active</button>
+                <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            <button type="button" id="clear-completed" class="clear-btn">Clear completed</button>
+        </section>
+    </main>
+</body>
 </html>
